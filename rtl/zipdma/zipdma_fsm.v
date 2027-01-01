@@ -219,7 +219,6 @@ module	zipdma_fsm #(
 	if (i_reset || i_soft_reset || !o_dma_busy)
 		o_dma_err <= 1'b0;
 	else
-		o_dma_err <= (i_mm2s_busy && i_mm2s_err)
-				|| (i_s2mm_busy && i_s2mm_err);
+		o_dma_err <= i_mm2s_err || i_s2mm_err;
 	// }}}
 endmodule
